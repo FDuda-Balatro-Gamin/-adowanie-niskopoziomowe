@@ -1,0 +1,36 @@
+struct lista* file_read_into_lista(const char* fname)
+{
+    struct lista*head=NULL;
+    int plik=open(fname,O_RDONLY,0666);
+    if (plik<0)
+    {
+        printf("error w zaladowaniu pliku");
+        exit(1);
+    }
+    char dana;
+    int liczba=0;
+    int test=0;
+    while (read(plik,&dana,1)==1)
+    {
+        if (dana<48||dana>57)
+        {
+            if (test==1)
+            {
+                ad(liczba,&head);
+                liczba=0;
+            }
+            test=0;
+        }
+        else
+        {
+            test=1;
+            liczba=liczba*10+(int)dana-48;
+        }
+    }
+    if (test)
+    {
+        ad(liczba,&head);
+    }
+    close(plik);
+    return head;
+}
